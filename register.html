@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyberpunk Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d0d0d, #1a002a);
+      font-family: 'Orbitron', sans-serif;
+      color: #00fff7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      border: 2px solid #00fff7;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #00fff7;
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ff00cc;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: none;
+      border-bottom: 2px solid #00fff7;
+      background: transparent;
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-bottom: 2px solid #ff00cc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #00fff7;
+      color: #000;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff00cc;
+      color: #fff;
+    }
+
+    .switch-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .switch-link a {
+      color: #00fff7;
+      text-decoration: none;
+    }
+
+    .switch-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form onsubmit="return registerUser(event)">
+      <label for="userid">User ID</label>
+      <input type="text" id="userid" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="switch-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    function registerUser(event) {
+      event.preventDefault();
+      const user = document.getElementById("userid").value;
+      const pass = document.getElementById("password").value;
+
+      if (localStorage.getItem(user)) {
+        alert("User already exists!");
+        return false;
+      }
+
+      localStorage.setItem(user, pass);
+      alert("Registration successful! Redirecting to login...");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

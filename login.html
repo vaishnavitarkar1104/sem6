@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyberpunk Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1a0033);
+      font-family: 'Orbitron', sans-serif;
+      color: #00fff7;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #00fff7;
+      border-radius: 15px;
+      padding: 40px;
+      width: 320px;
+      box-shadow: 0 0 15px #00fff7;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      display: block;
+      color: #ff00cc;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: none;
+      border-bottom: 2px solid #00fff7;
+      background: transparent;
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-bottom: 2px solid #ff00cc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #00fff7;
+      color: #000;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff00cc;
+      color: #fff;
+    }
+
+    .switch-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .switch-link a {
+      color: #00fff7;
+      text-decoration: none;
+    }
+
+    .switch-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login to Secure Portal</h2>
+    <form onsubmit="return login(event)">
+      <label for="userid">User ID</label>
+      <input type="text" id="userid" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="switch-link">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+
+  <script>
+    function login(event) {
+      event.preventDefault();
+      const user = document.getElementById('userid').value;
+      const pass = document.getElementById('password').value;
+
+      const storedPass = localStorage.getItem(user);
+
+      if (storedPass === null) {
+        alert("User not found. Please register first.");
+      } else if (storedPass === pass) {
+        alert("Login Successful!");
+        // window.location.href = "evidence.html"; // uncomment when connecting to the dashboard
+        window.location.href = "index.html";
+      } else {
+        alert("Incorrect password. Try again.");
+      }
+    }
+  </script>
+</body>
+</html>

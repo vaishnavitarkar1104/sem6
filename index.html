@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(145deg, #0f0f0f, #1a1a2e);
+            color: #00fff7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #00ff00;
+            text-shadow: 0 0 10px #ff00f7;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            background: rgba(10, 10, 25, 0.9);
+            border: 2px solid #00fff7;
+            box-shadow: 0 0 20px #00fff7;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            background-color: #222;
+            color: #00fff7;
+            box-shadow: 0 0 10px #00fff7;
+            transition: 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px #ff00f7;
+        }
+
+        button {
+            background: #ff00f7;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 5px #000;
+        }
+
+        button:hover {
+            background: #00fff7;
+            color: #000;
+        }
+
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #111;
+            border-left: 4px solid #ff0000;
+            white-space: pre-wrap;
+            color: #fff;
+            text-shadow: 0 0 5px #00fff7;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px #000000, 0 0 20px #00fff7, 0 0 30px #ff00f7;
+        }
+        #encryptedPreview {
+            color: #0ff;
+            margin-top: 8px;
+            font-size: 14px;
+            word-break: break-all;
+            text-shadow: 0 0 8px #0ff;
+        }
+        
+    </style>
+    
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Based Evidence Management</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.8.0/web3.min.js"></script>
+</head>
+<body>
+    <h1 class="glow">Blockchain based Evidence Management Chain</h1>
+
+    <div class="container">
+        <!-- <button onclick="connectMetaMask()">🔗 Connect MetaMask</button> -->
+
+        <h3>Add Evidence</h3>
+        <input type="text" id="evidenceDescription" placeholder="Evidence Description">
+        <input type="password" id="fileHash" readonly placeholder="File Hash (e.g., IPFS or SHA256)">
+        <input type="file" id="mediaFile" onchange="handleFileSelect()">        
+        <p id="encryptedPreview"></p>
+        <button onclick="addEvidence()">➕ Add Evidence</button>
+
+        <h3>Get Evidence</h3>
+        <input type="number" id="evidenceId" placeholder="Enter Evidence ID">
+        <button onclick="getEvidence()">🔍 Fetch Evidence</button>
+
+        <div id="evidenceDetails" class="output"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
